@@ -5,3 +5,7 @@ from django.http import HttpResponse
 
 def index(request):
     return render(request, 'bigData/index.html')
+
+
+#def receber_dados(request):
+    
