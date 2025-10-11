@@ -84,8 +84,8 @@ DATABASES = {
   "default": {
     "ENGINE": "django.db.backends.postgresql",
     "NAME": "opencnpj",
-    "USER": "appuser",
-    "PASSWORD": "12345",
+    "USER": "postgres",
+    "PASSWORD": "VmJm2964@@",
     "HOST": "localhost",
     "PORT": "5432",
   }
