@@ -10,4 +10,4 @@ class Empresa(models.Model):
         ordering = ['nome']
 
     def __str__(self):
-        return f"{self.nome}: {self.cnpj} at {self.timestamp}"
+        return f"{self.nome}: {self.cnpj}"
