@@ -17,3 +17,4 @@ class EmpresasCurated(models.Model):
         managed = False
         db_table = 'empresas_curated'
         ordering = ["cnpj"] 
+

@@ -142,3 +142,17 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+SPARK_APP_NAME = "BigDataCNPJAPI"
+
+# caminho do driver JDBC do Postgres (.jar)
+SPARK_JARS = [str(BASE_DIR / "libs" / "postgresql-42.7.3.jar")]
+
+# JDBC do seu Postgres
+JDBC_URL = "jdbc:postgresql://127.0.0.1:5432/opencnpj"
+JDBC_TABLE = "empresas_curated"
+JDBC_PROPS = {
+    "user": "appuser",
+    "password": "12345",
+    "driver": "org.postgresql.Driver",
+}
