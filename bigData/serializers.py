@@ -1,8 +1,9 @@
-# app/core/serializers.py
 from rest_framework import serializers
-from .models import Empresa
+from .models import EmpresasCurated
 
 class EmpresaSerializer(serializers.ModelSerializer):
     class Meta:
-        model = Empresa
-        fields = ["nome", "cnpj"]
+        model = EmpresasCurated
+        fields = "__all__" 
+
+

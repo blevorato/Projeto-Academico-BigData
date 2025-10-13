@@ -94,10 +94,10 @@ WSGI_APPLICATION = 'mysite.wsgi.application'
 DATABASES = {
   "default": {
     "ENGINE": "django.db.backends.postgresql",
-    "NAME": " nome do seu banco aqui ",
-    "USER": "seu usuario postgres aqui",
-    "PASSWORD": "sua senha aqui",
-    "HOST": "localhost",
+    "NAME": "opencnpj",
+    "USER": "brunolevorato",
+    "PASSWORD": "12345",
+    "HOST": "127.0.0.1",
     "PORT": "5432",
   }
 }

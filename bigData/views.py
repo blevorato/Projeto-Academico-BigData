@@ -1,28 +1,39 @@
-from django.shortcuts import render
-from django.http import HttpResponse
+import re, random
+from django.db.models.functions import Random
+from rest_framework import viewsets, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
-import random
-from pathlib import Path
-from django.core.management.base import BaseCommand, CommandError
-from .models import Empresa
-from rest_framework import viewsets
+from .models import EmpresasCurated
 from .serializers import EmpresaSerializer
 
-# Create your views here.
-
-def index(request):
-    return render(request, 'bigData/index.html')
-
 class EmpresaViewSet(viewsets.ModelViewSet):
-    queryset = Empresa.objects.all()
+    queryset = EmpresasCurated.objects.all()
     serializer_class = EmpresaSerializer
+    
 
     @action(detail=False, methods=['get'])
     def random(self, request):
-        empresas = list(Empresa.objects.all())
-        if not empresas:
+        # forma performática no Postgres
+        empresa = EmpresasCurated.objects.order_by(Random()).first()
+        if not empresa:
             return Response({"detail": "Nenhuma empresa cadastrada."}, status=404)
-        empresa = random.choice(empresas)
-        serializer = self.get_serializer(empresa)
-        return Response(serializer.data)
+        return Response(self.get_serializer(empresa).data)
+
+    @action(detail=False, methods=['get'], url_path='by_cnpj')
+    def by_cnpj(self, request):
+        raw = request.query_params.get('cnpj', '')
+        cnpj = re.sub(r'\D', '', raw)
+        if len(cnpj) != 14:
+            return Response({"detail": "CNPJ inválido. Envie 14 dígitos."}, status=400)
+        empresa = EmpresasCurated.objects.filter(cnpj__regex=fr'^"?{cnpj}"?$').first()
+        if not empresa:
+            return Response({"detail": "CNPJ não encontrado."}, status=404)
+        return Response(self.get_serializer(empresa).data)
+
+    @action(detail=False, methods=['get'], url_path='random_cnpj')
+    def random_cnpj(self, request):
+        cnpj = (EmpresasCurated.objects.order_by(Random())
+                .values_list('cnpj', flat=True).first())
+        if not cnpj:
+            return Response({"detail": "Nenhuma empresa cadastrada."}, status=404)
+        return Response({"cnpj": re.sub(r'\D', '', str(cnpj))})
